@@ -1,0 +1,182 @@
+export type Sentiment = "positive" | "neutral" | "negative";
+export type Impact = "low" | "med" | "high";
+export type FilterKey = "All" | "Your holdings" | "Macro" | "US" | "India" | "UAE" | "Crypto";
+
+export interface Story {
+  id: number;
+  source: string;
+  time: string;
+  headline: string;
+  summary: string;
+  full: string;
+  sentiment: Sentiment;
+  sentimentScore: number;
+  tags: string[];
+  categories: FilterKey[]; // filter tabs this story belongs to (excluding All)
+  impact: Impact;
+  whyItMatters?: string;
+  researchTicker?: string;
+}
+
+export const FILTERS: FilterKey[] = ["All", "Your holdings", "Macro", "US", "India", "UAE", "Crypto"];
+
+export const STORIES: Story[] = [
+  {
+    id: 1,
+    source: "Reuters",
+    time: "1h ago",
+    headline: "Nvidia rebounds 3% as hyperscaler capex guidance holds",
+    summary: "Microsoft and Meta reiterated AI infrastructure budgets, calming fears of an accelerator order slowdown after March's drawdown.",
+    full: "Microsoft and Meta both reiterated full-year AI infrastructure budgets on their analyst calls, directly countering last month's fears that hyperscaler orders were pausing. Nvidia recovered 3% in early trading, reclaiming its 200-day moving average. Channel checks suggest Blackwell rack shipments remain supply-constrained through Q3.",
+    sentiment: "positive",
+    sentimentScore: 0.6,
+    tags: ["NVDA", "Your holding"],
+    categories: ["Your holdings", "US"],
+    impact: "high",
+    whyItMatters: "You hold 320 NVDA (11% of portfolio). Est. impact today: +AED 1,120. This validates the committee's HOLD verdict — trim trigger stays armed at 13% weight.",
+    researchTicker: "NVDA",
+  },
+  {
+    id: 2,
+    source: "Bloomberg",
+    time: "2h ago",
+    headline: "US PPI cooler at 2.4% — rate-cut odds rise to 68%",
+    summary: "Producer prices undershot consensus for the third straight month; futures now price two cuts by year-end.",
+    full: "March PPI rose 2.4% year-over-year versus the 2.7% consensus, the third consecutive undershoot. Fed funds futures now assign a 68% probability to a cut by September. Rate-sensitive growth equities and EM assets typically benefit from a softening dollar path.",
+    sentiment: "positive",
+    sentimentScore: 0.4,
+    tags: ["FED", "Macro"],
+    categories: ["Macro", "US"],
+    impact: "high",
+    whyItMatters: "A softer rate path is the single biggest tailwind behind your VWO recommendation (score 84) and your 1.21-beta portfolio.",
+    researchTicker: "VWO",
+  },
+  {
+    id: 3,
+    source: "Moneycontrol",
+    time: "3h ago",
+    headline: "Reliance Jio tariff hike expected ahead of Thursday earnings",
+    summary: "Analysts expect a 10–12% mobile tariff increase, the first since 2021, to anchor Q1 results.",
+    full: "Brokerage notes ahead of Thursday's print converge on a 10–12% headline tariff hike for Jio prepaid plans — the first since 2021. ARPU accretion of ₹18–22 is modelled for FY26. Reliance trades at 22× forward, a discount to its 5-yr average.",
+    sentiment: "positive",
+    sentimentScore: 0.3,
+    tags: ["RELIANCE.NS", "Watchlist"],
+    categories: ["India"],
+    impact: "med",
+    whyItMatters: "RELIANCE.NS is on your watchlist with an alert at ₹2,850. India is your highest-conviction EM exposure within the VWO thesis.",
+  },
+  {
+    id: 4,
+    source: "Gulf News",
+    time: "5h ago",
+    headline: "Emaar Q1 sales up 22% on Dubai villa demand",
+    summary: "Off-plan villa launches sold out within hours; DFM's largest constituent guides revenue above consensus.",
+    full: "Emaar Properties reported Q1 sales of AED 19.3B, up 22% year-over-year, driven by two villa community launches that sold out within hours. Management guided full-year revenue above consensus. Foreign buyers accounted for 61% of transactions.",
+    sentiment: "positive",
+    sentimentScore: 0.5,
+    tags: ["EMAAR", "Your holding"],
+    categories: ["Your holdings", "UAE"],
+    impact: "med",
+    whyItMatters: "You hold EMAAR (4% of portfolio). Est. impact: +AED 480. Supports the UAE leg of your home-market allocation.",
+  },
+  {
+    id: 5,
+    source: "Reuters",
+    time: "6h ago",
+    headline: "Tesla deliveries miss; analysts cut targets",
+    summary: "Q1 deliveries fell 8.5% year-over-year; six banks trimmed price targets citing the ongoing price war.",
+    full: "Tesla delivered 336,681 vehicles in Q1, down 8.5% year-over-year and below every major estimate. Six banks cut price targets overnight, citing margin erosion from the EV price war and softening demand ahead of US credit expiries.",
+    sentiment: "negative",
+    sentimentScore: -0.7,
+    tags: ["TSLA", "Watchlist"],
+    categories: ["US"],
+    impact: "high",
+    whyItMatters: "Directly confirms the committee's AVOID verdict on TSLA (score 41). Your entry alert at $182 remains armed — no action needed.",
+    researchTicker: "TSLA",
+  },
+  {
+    id: 6,
+    source: "Bloomberg",
+    time: "7h ago",
+    headline: "Brent +2.1% after OPEC signals extended cuts",
+    summary: "The cartel indicated voluntary cuts will roll into Q3; Brent touched $84.20.",
+    full: "OPEC delegates signalled voluntary production cuts will extend into Q3, pushing Brent up 2.1% to $84.20. Higher crude supports GCC fiscal balances and Dubai liquidity, but marginally raises global inflation risk.",
+    sentiment: "neutral",
+    sentimentScore: 0.1,
+    tags: ["OPEC", "Macro"],
+    categories: ["Macro", "UAE"],
+    impact: "med",
+    whyItMatters: "Mild positive for your UAE holdings (EMAAR) via regional liquidity; slight headwind for the rate-cut path.",
+  },
+  {
+    id: 7,
+    source: "Moneycontrol",
+    time: "8h ago",
+    headline: "NIFTY slips on profit-booking; FII outflows ₹1,240 cr",
+    summary: "Benchmark fell 0.31% as foreign investors sold for a third session; domestics absorbed the supply.",
+    full: "The NIFTY 50 fell 0.31% to 22,104 as foreign institutional investors sold ₹1,240 crore, a third consecutive outflow session. Domestic institutions absorbed the supply. Analysts call it profit-booking after a 14% YTD run, not a trend break.",
+    sentiment: "negative",
+    sentimentScore: -0.2,
+    tags: ["NIFTY", "India"],
+    categories: ["India", "Macro"],
+    impact: "low",
+    whyItMatters: "India is the core of your EM add. FII outflows are the Devil's Advocate risk made visible — watch, don't react.",
+    researchTicker: "VWO",
+  },
+  {
+    id: 8,
+    source: "Gulf News",
+    time: "9h ago",
+    headline: "DFM volumes hit 2025 high; foreign inflows rise",
+    summary: "Turnover on the Dubai bourse reached a year-to-date peak with net foreign buying for a fifth week.",
+    full: "Dubai Financial Market turnover hit its 2025 high, with foreign investors net buyers for a fifth consecutive week. Real estate and banking names led. The DFMGI closed up 0.38% at 4,186.",
+    sentiment: "positive",
+    sentimentScore: 0.4,
+    tags: ["DFM", "UAE"],
+    categories: ["UAE"],
+    impact: "low",
+    whyItMatters: "Rising liquidity in your home market supports the UAE sleeve and your EMAAR position.",
+  },
+  {
+    id: 9,
+    source: "Reuters",
+    time: "10h ago",
+    headline: "Fed's Waller: 'patient but data-dependent'",
+    summary: "Governor Waller signalled no urgency to cut, framing policy as well-positioned for either inflation path.",
+    full: "Fed Governor Christopher Waller said the committee can afford patience, describing policy as 'well-positioned' for either inflation outcome. Markets read the remarks as consistent with a September cut, not a June one.",
+    sentiment: "neutral",
+    sentimentScore: 0.0,
+    tags: ["FED", "US"],
+    categories: ["US", "Macro"],
+    impact: "med",
+    whyItMatters: "Reinforces the macro level of your confidence stack (65 — weakest link). Rate timing uncertainty is priced into every recommendation this month.",
+  },
+  {
+    id: 10,
+    source: "Bloomberg",
+    time: "11h ago",
+    headline: "EM equity funds see 6th week of inflows — longest since 2021",
+    summary: "EPFR data shows $8.2B into emerging-market equity funds, the longest streak in four years.",
+    full: "EPFR-tracked emerging-market equity funds drew $8.2B of inflows last week — a sixth consecutive week and the longest streak since 2021. Asia ex-Japan led. Strategists cite valuation discounts and a peaking dollar.",
+    sentiment: "positive",
+    sentimentScore: 0.5,
+    tags: ["VWO", "Recommendation"],
+    categories: ["Macro"],
+    impact: "med",
+    whyItMatters: "Flow confirmation for today's top recommendation — increase EM by 4% (VWO, score 84). The committee's thesis is being validated by positioning data.",
+    researchTicker: "VWO",
+  },
+  {
+    id: 11,
+    source: "CoinDesk",
+    time: "12h ago",
+    headline: "BTC holds $67k as ETF inflows slow to a trickle",
+    summary: "Spot ETF inflows fell 80% week-over-week; volatility compressed to three-month lows.",
+    full: "Bitcoin held $67,240 as US spot ETF inflows slowed 80% week-over-week. Realized volatility compressed to three-month lows. Your policy keeps crypto at 0% — this is context, not a signal.",
+    sentiment: "neutral",
+    sentimentScore: 0.0,
+    tags: ["BTC", "Crypto"],
+    categories: ["Crypto"],
+    impact: "low",
+  },
+];

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <g fill="#C9A45C">
+    <!-- brass diamond mark: four ascending bars forming a gemstone facet -->
+    <path d="M14 44 L22 44 L22 52 L14 52 Z"/>
+    <path d="M26 36 L34 36 L34 52 L26 52 Z"/>
+    <path d="M38 28 L46 28 L46 52 L38 52 Z"/>
+    <path d="M50 18 L58 18 L58 52 L50 52 Z"/>
+    <path d="M32 6 L44 18 L32 30 L20 18 Z" opacity="0.9"/>
+    <path d="M20 18 L32 30 L32 34 L16 20 Z" opacity="0.55"/>
+    <path d="M44 18 L32 30 L32 34 L48 20 Z" opacity="0.7"/>
+  </g>
+</svg>

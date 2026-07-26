@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* FolioMind dark "wealth desk" theme (shadcn tokens mapped to ink palette) */
+    --background: 222 32% 6%;            /* ink-950 #0B0E14 */
+    --foreground: 220 20% 94%;           /* ink-100 #EDEFF4 */
+    --card: 222 30% 9%;                  /* ink-900 #10141D */
+    --card-foreground: 220 20% 94%;
+    --popover: 222 30% 9%;
+    --popover-foreground: 220 20% 94%;
+    --primary: 37 49% 57%;               /* brass #C9A45C */
+    --primary-foreground: 222 32% 6%;
+    --secondary: 220 24% 15%;            /* ink-800 #171C27 */
+    --secondary-foreground: 220 20% 94%;
+    --muted: 220 24% 15%;
+    --muted-foreground: 217 11% 47%;     /* ink-500 #6B7484 */
+    --accent: 220 24% 15%;
+    --accent-foreground: 37 49% 57%;
+    --destructive: 4 84% 65%;            /* signal-down #F0655A */
+    --destructive-foreground: 220 20% 94%;
+    --border: 218 26% 15%;               /* hairline #1E2531 */
+    --input: 218 26% 15%;
+    --ring: 37 49% 57%;
+    --radius: 0.875rem;
+    --sidebar-background: 222 30% 8%;
+    --sidebar-foreground: 220 20% 94%;
+    --sidebar-primary: 37 49% 57%;
+    --sidebar-primary-foreground: 222 32% 6%;
+    --sidebar-accent: 220 24% 15%;
+    --sidebar-accent-foreground: 220 20% 94%;
+    --sidebar-border: 218 26% 15%;
+    --sidebar-ring: 37 49% 57%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-ink-950 text-ink-100 font-sans antialiased;
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    background: rgba(201, 164, 92, 0.25);
+  }
+}
+
+@layer utilities {
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fm-draw {
+  from { stroke-dashoffset: 300; }
+  to { stroke-dashoffset: 0; }
+}
+
+@layer components {
+  .fm-card {
+    @apply rounded-[14px] border border-hairline bg-ink-900 shadow-card;
+  }
+  .fm-mono {
+    @apply font-mono tabular-nums;
+  }
+  .fm-eyebrow {
+    @apply font-sans text-[13px] uppercase tracking-[0.14em] text-ink-500;
+  }
+}
