@@ -37,8 +37,8 @@ An AI-powered personal finance and investment platform. Folio Mind combines port
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Ashwinn04/foliomind.git
-cd foliomind
+git clone https://github.com/CostCreature552/Folio-Mind.git
+cd Folio-Mind
 ```
 
 ### 2. Install dependencies
