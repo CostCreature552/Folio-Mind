@@ -1,73 +1,115 @@
-# React + TypeScript + Vite
+# Folio Mind
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI-powered personal finance and investment platform. Folio Mind combines portfolio management, market intelligence, and agent-driven insights into a single dashboard built for serious investors.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Dashboard** — Net worth overview, goal progress, risk flags, and a daily briefing at a glance
+- **Portfolio & Markets** — Track holdings, watch global markets, and manage a custom watchlist
+- **Research** — AI committee-style research flow for investment decisions
+- **Goals & Timeline** — Set financial goals and review your investment history
+- **Digital Twin** — A model of your investor profile, preferences, and behavior
+- **Shadow Portfolio** — Compare hypothetical allocations against your real portfolio
+- **Knowledge Graph** — Visualize connections between holdings, sectors, and themes
+- **Household & Life Simulator** — Plan shared finances and stress-test life scenarios
+- **Agents** — Specialized AI agents for research, risk, and portfolio tasks
+- **Memory & Accuracy** — Persistent context and track record for recommendations
+- **Risk & News** — Risk monitoring and curated market news
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Layer | Technologies |
+|-------|-------------|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, Framer Motion |
+| Backend | Hono, tRPC, SuperJSON |
+| Database | MySQL, Drizzle ORM |
+| Auth | Kimi OAuth (JWT sessions) |
+| Storage | AWS S3 |
 
-## Expanding the ESLint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js 20+
+- MySQL database
+- Kimi OAuth credentials (for authentication)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 1. Clone the repository
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/Ashwinn04/foliomind.git
+cd foliomind
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Install dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+### 3. Configure environment variables
+
+Copy the example env file and fill in your values:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Description |
+|----------|-------------|
+| `APP_ID` | Application ID |
+| `APP_SECRET` | Application secret (JWT signing) |
+| `DATABASE_URL` | MySQL connection string (`mysql://user:pass@host:port/db`) |
+| `VITE_KIMI_AUTH_URL` | Kimi OAuth server URL (frontend) |
+| `VITE_APP_ID` | OAuth application ID (frontend) |
+| `KIMI_AUTH_URL` | Kimi OAuth server URL (backend) |
+| `KIMI_OPEN_URL` | Kimi Open Platform URL |
+| `OWNER_UNION_ID` | Union ID of the app owner (granted admin on first login) |
+
+### 4. Set up the database
+
+```bash
+npm run db:push
+```
+
+### 5. Run the development server
+
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`.
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start Vite dev server with Hono backend |
+| `npm run build` | Build frontend and bundle backend |
+| `npm run start` | Run production server |
+| `npm run check` | Type-check the project |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format code with Prettier |
+| `npm run test` | Run Vitest tests |
+| `npm run db:generate` | Generate Drizzle migrations |
+| `npm run db:migrate` | Run Drizzle migrations |
+| `npm run db:push` | Push schema to database |
+
+## Project Structure
+
+```
+foliomind/
+├── api/              # Hono backend, tRPC routers, services
+├── db/               # Drizzle schema, migrations, seed
+├── src/
+│   ├── components/   # UI components (shadcn + custom)
+│   ├── pages/        # Route pages
+│   ├── hooks/        # React hooks
+│   └── providers/    # tRPC & React Query providers
+├── contracts/        # Shared types and constants
+└── public/           # Static assets
+```
+
+## License
+
+Private — all rights reserved.
